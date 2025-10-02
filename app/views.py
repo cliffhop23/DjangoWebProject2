@@ -18,6 +18,22 @@ def home(request):
         }
     )
 
+def infostealer(request):
+    """Renders the infostealer page."""
+    assert isinstance(request, HttpRequest)
+
+    query = request.GET.get('query', '')
+
+    return render(
+        request,
+        'app/infostealer.html',
+        {
+            'title':'Info Stealer',
+            'query': query,
+            'year':datetime.now().year,
+        }
+    )
+
 def contact(request):
     """Renders the contact page."""
     assert isinstance(request, HttpRequest)
