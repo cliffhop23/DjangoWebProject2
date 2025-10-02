@@ -18,6 +18,22 @@ def home(request):
         }
     )
 
+from .models import Project
+
+def projects(request):
+    """Renders the projects page."""
+    assert isinstance(request, HttpRequest)
+    projects = Project.objects.all()
+    return render(
+        request,
+        'app/projects.html',
+        {
+            'title':'Projects',
+            'projects': projects,
+            'year':datetime.now().year,
+        }
+    )
+
 def contact(request):
     """Renders the contact page."""
     assert isinstance(request, HttpRequest)
