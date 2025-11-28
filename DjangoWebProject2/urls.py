@@ -7,9 +7,11 @@ from django.urls import path
 from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from app import forms, views
+from cybersecurity_agent import views as cybersecurity_views
 
 
 urlpatterns = [
+    path('phishing-detector/', cybersecurity_views.phishing_detector, name='phishing_detector'),
     path('', views.home, name='home'),
     path('contact/', views.contact, name='contact'),
     path('about/', views.about, name='about'),

@@ -1,0 +1,17 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Phishing Detector</h2>
+<p>Enter a URL to check if it's a phishing link.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="url" placeholder="Enter URL" required>
+    <button type="submit">Check URL</button>
+</form>
+
+{% if result %}
+<h3>Result:</h3>
+<p>{{ result }}</p>
+{% endif %}
+{% endblock %}
